@@ -87,7 +87,7 @@ QualitySettings:
     realtimeGICPUUsage: 100
     adaptiveVsyncExtraA: 0
     adaptiveVsyncExtraB: 0
-    lodBias: 2
+    lodBias: 1
     meshLodThreshold: 1
     maximumLODLevel: 0
     enableLODCrossFade: 1
@@ -102,7 +102,7 @@ QualitySettings:
     asyncUploadBufferSize: 16
     asyncUploadPersistentBuffer: 1
     resolutionScalingFixedDPIFactor: 1
-    customRenderPipeline: {fileID: 11400000, guid: 5e6cbd92db86f4b18aec3ed561671858, type: 2}
+    customRenderPipeline: {fileID: 11400000, guid: 0ebffab4544dc8c4484e07b489bc9a0f, type: 2}
     terrainQualityOverrides: 0
     terrainPixelError: 1
     terrainDetailDensityScale: 1
@@ -115,6 +115,11 @@ QualitySettings:
     excludedTargetPlatforms:
     - Android
     - iPhone
+    - VisionOS
+    - tvOS
+    - Windows Store Apps
+    - WebGL
+    - Server
   - serializedVersion: 5
     name: Level 2
     pixelLightCount: 2
@@ -170,6 +175,12 @@ QualitySettings:
     excludedTargetPlatforms:
     - Android
     - iPhone
+    - Standalone
+    - Server
+    - WebGL
+    - Windows Store Apps
+    - tvOS
+    - VisionOS
   m_TextureMipmapLimitGroupNames: []
   m_PerPlatformDefaultQuality:
     Android: 0
