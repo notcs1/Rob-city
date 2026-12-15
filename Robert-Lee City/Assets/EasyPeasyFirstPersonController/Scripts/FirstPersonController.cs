@@ -100,6 +100,12 @@ namespace EasyPeasyFirstPersonController
         [Header("Debug")]
         public bool currentStateDebug = true;
 
+        [Header("Idle")]
+        public Animator robertHeadAnimations;
+        public float idleTimer;
+        private float curIdleTime;
+
+
         void OnGUI()
         {
             if (currentState != null && Application.isEditor && currentStateDebug)
@@ -136,6 +142,8 @@ namespace EasyPeasyFirstPersonController
             currentState.UpdateState();
             HandleRotation();
             UpdateVisuals();
+            HandleHeadAnimations();
+            
         }
 
         private void HandleRotation()
@@ -211,6 +219,19 @@ namespace EasyPeasyFirstPersonController
             float smoothedY = Mathf.Lerp(cameraParent.localPosition.y, desiredY, Time.deltaTime * 15f);
 
             cameraParent.localPosition = new Vector3(cameraParent.localPosition.x, smoothedY, cameraParent.localPosition.z);
+        }
+
+        public void HandleHeadAnimations()
+        {
+            if(characterController.velocity.magnitude > 0)
+            {
+                curIdleTime = idleTimer;
+            } else
+            {
+                curIdleTime -= Time.deltaTime;
+            }
+
+            robertHeadAnimations.SetBool("Idle", curIdleTime < 0);
         }
 
         [HideInInspector] public Vector3 cameraShakeDirection;
